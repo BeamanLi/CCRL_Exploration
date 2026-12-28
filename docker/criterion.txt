@@ -1,0 +1,14 @@
+Criterion, written 2026-12-28 before the first run.
+Reference: Fig. 5 (bars and error bars are vector paths; reading error below 0.001 in rate and 0.1 in steps; docker/paper_fig5.csv).
+Protocol: the authors' evaluate_multi_seeds.py, 5 trained seeds x 20 episodes on each of 5 test maps, for CCPPO, CPPO, PPO.
+Compared: 15 mean exploration rates and 15 mean steps to reach 0.95 (successful episodes only, as the script does).
+Tolerance per value: 2.5 * sqrt(2) * sd_paper / 10 (sampling noise of two sets of 100 episodes), at least 0.01 in rate.
+Order claims (text next to Fig. 5): CCPPO has the highest rate and the lowest steps on all five maps; CPPO generalises worst.
+success: at least 26 of 30 values agree, CCPPO has the highest rate on at least 4 of 5 maps, and CCPPO is best in both
+         metrics averaged over the five maps. (Some differences in the paper are far below the noise, e.g. steps on Level-4
+         150.0 against 150.4, so the order of steps map by map is reported but does not decide.)
+partial: the evaluation runs, but one of these conditions fails.
+not_replicable: the policies cannot be loaded or run.
+Reported, not deciding: how many episodes reach 0.95; how episodes end; rate recomputed by separate code; random actions;
+         repeat with the same seeds; 60 new episodes per seed and map with an interval over the 5 trained seeds; argmax actions.
+Not tested: Table I and Fig. 4 (training).
